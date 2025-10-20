@@ -38,7 +38,6 @@ fun RegistrarGastoScreen(navController: NavController, viewModel: FinanzasViewMo
         fecha = dateFormat.format(calendar.time)
     }
 
-    // 🔹 Crear el DatePickerDialog con un contexto de Activity válido
     val datePickerDialog = remember(activity) {
         activity?.let {
             DatePickerDialog(
@@ -61,7 +60,6 @@ fun RegistrarGastoScreen(navController: NavController, viewModel: FinanzasViewMo
                 .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // 🔹 Campo de monto
             OutlinedTextField(
                 value = monto,
                 onValueChange = { monto = it },
@@ -69,7 +67,6 @@ fun RegistrarGastoScreen(navController: NavController, viewModel: FinanzasViewMo
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // 🔹 Campo de descripción
             OutlinedTextField(
                 value = descripcion,
                 onValueChange = { descripcion = it },
@@ -77,7 +74,6 @@ fun RegistrarGastoScreen(navController: NavController, viewModel: FinanzasViewMo
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // 🔹 Campo de fecha (abre el selector al tocarlo)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -99,7 +95,6 @@ fun RegistrarGastoScreen(navController: NavController, viewModel: FinanzasViewMo
                 )
             }
 
-            // 🔹 Menú desplegable de categorías
             ExposedDropdownMenuBox(
                 expanded = expanded,
                 onExpandedChange = { expanded = !expanded }
@@ -134,7 +129,6 @@ fun RegistrarGastoScreen(navController: NavController, viewModel: FinanzasViewMo
                 }
             }
 
-            // 🔹 Botón para guardar
             Button(
                 onClick = {
                     val montoDouble = monto.toDoubleOrNull() ?: return@Button

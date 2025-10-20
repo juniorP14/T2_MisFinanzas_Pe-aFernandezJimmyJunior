@@ -20,18 +20,15 @@ class FinanzasViewModel(application: Application) : AndroidViewModel(application
 
     private val repo = FinanzasRepository(application)
 
-    // 🔹 Estado de la lista de gastos
     private val _gastos = MutableStateFlow<List<Gasto>>(emptyList())
     val gastos: StateFlow<List<Gasto>> get() = _gastos
 
-    // 🔹 Cargar todos los gastos
     fun cargarGastos() {
         viewModelScope.launch {
             _gastos.value = repo.obtenerGastos()
         }
     }
 
-    // 🔹 Insertar nuevo gasto
     fun agregarGasto(monto: Double, descripcion: String?, fecha: String, categoriaId: Int) {
         viewModelScope.launch {
             repo.insertarGasto(monto, descripcion, fecha, categoriaId)
@@ -39,7 +36,6 @@ class FinanzasViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // 🔹 Eliminar gasto por ID
     fun eliminar(id: Int) {
         viewModelScope.launch {
             repo.eliminarGasto(id)
@@ -47,10 +43,8 @@ class FinanzasViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // 🔹 Obtener lista de categorías
     fun obtenerCategorias(): List<Categoria> = repo.obtenerCategorias()
 
-    // ✅ Factory para usar en Compose
     companion object {
         fun Factory(application: Application): ViewModelProvider.Factory {
             return object : ViewModelProvider.Factory {
